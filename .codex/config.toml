@@ -1,10 +1,10 @@
-model = "gpt-6-astra"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "xhigh"
 log_dir = "/Users/neogoose/.codex/log"
 approvals_reviewer = "user"
 
 notify = ["/Users/neogoose/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-service_tier = "fast"
+service_tier = "ultrafast"
 
 [projects."/Users/neogoose"]
 trust_level = "trusted"
@@ -61,6 +61,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/neogoose/Documents/Codex/2026-10-03/i-hav"]
+trust_level = "trusted"
+
+[projects."/Users/neogoose/dev/ffdiff"]
 trust_level = "trusted"
 
 [tui]
