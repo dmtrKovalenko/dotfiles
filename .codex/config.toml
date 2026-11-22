@@ -66,6 +66,9 @@ trust_level = "trusted"
 [projects."/Users/neogoose/dev/ffdiff"]
 trust_level = "trusted"
 
+[projects."/Users/neogoose/dev/hex"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 
