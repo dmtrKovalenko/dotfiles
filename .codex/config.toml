@@ -72,6 +72,9 @@ trust_level = "trusted"
 [projects."/Users/neogoose/Documents/ChatGPT/greencard"]
 trust_level = "trusted"
 
+[projects."/Users/neogoose/dev/ffork"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 
