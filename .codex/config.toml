@@ -1,4 +1,4 @@
-model = "gpt-6.2-sol"
+model = "gpt-6.2-astra"
 model_reasoning_effort = "xhigh"
 log_dir = "/Users/neogoose/.codex/log"
 approvals_reviewer = "auto_review"
