@@ -1,5 +1,9 @@
-vim.keymap.set("n", "<D-e>", vim.diagnostic.open_float, { desc = "Open floating diagnostic message" })
-vim.keymap.set("n", "<D-S-m>", vim.diagnostic.setloclist, { desc = "Open diagnostics list" })
+vim.keymap.set("n", "<D-e>", function()
+  require("lsp_on_demand").run(vim.diagnostic.open_float)
+end, { desc = "Open floating diagnostic message" })
+vim.keymap.set("n", "<D-S-m>", function()
+  require("lsp_on_demand").run(vim.diagnostic.setloclist)
+end, { desc = "Open diagnostics list" })
 
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 -- Remap for dealing with word wrap
@@ -108,42 +112,6 @@ vim.keymap.set("n", "gx", function()
   local target = vim.fn.expand "<cfile>"
   vim.fn.system(string.format("open '%s'", target))
 end, { silent = false })
-
-vim.keymap.set("n", "gd", function()
-  local word = vim.fn.expand "<cword>"
-  local save_cursor = vim.api.nvim_win_get_cursor(0)
-  local win_id = vim.api.nvim_get_current_win()
-
-  vim.api.nvim_win_set_cursor(win_id, { 1, 0 })
-
-  local patterns = {
-    -- Word followed by exactly one colon (to handle Type:: syntax aka rust & Haskell)
-    colon = "\\<" .. word .. "\\>\\s*:\\([^:]\\|$\\)",
-    basic = "\\<" .. word .. "\\>",
-    flexible = word,
-  }
-
-  -- Search function that handles both position finding and cursor setting
-  local function try_search(pattern)
-    local line, col = unpack(vim.fn.searchpos(pattern, "n"))
-    if line > 0 then
-      vim.api.nvim_win_set_cursor(win_id, { line, col - 1 })
-      vim.fn.setreg("/", pattern)
-      return true
-    end
-    return false
-  end
-
-  local found = try_search(patterns.colon) or try_search(patterns.basic) or try_search(patterns.flexible)
-
-  if found then
-    vim.opt.hlsearch = true
-    vim.cmd "normal! zz"
-  else
-    vim.api.nvim_win_set_cursor(win_id, save_cursor)
-    vim.notify(string.format("Pattern '%s' not found", word), "warn", { title = "Search Failed" })
-  end
-end, { remap = true, desc = "Naive file local jump to definition attempt" })
 
 vim.keymap.set("n", "<C-g>", function()
   local relative_path = vim.fn.expand "%:."

@@ -40,6 +40,27 @@
       "shortcuts:sct-21caaaa037d4"
    ],
    "providers": {
+      "scripts": {
+         "preferences": {
+            "customDirs": [
+               "@@DOTFILES_HOME@@/.config/vicinae/scripts"
+            ]
+         },
+         "entrypoints": {
+            "focus-kitty.sh": {
+               "shortcut": "F8"
+            },
+            "focus-chrome.sh": {
+               "shortcut": "F9"
+            },
+            "focus-slack.sh": {
+               "shortcut": "super+F10"
+            },
+            "focus-chatgpt-nightly.sh": {
+               "shortcut": "F11"
+            }
+         }
+      },
       "applications": {
          "entrypoints": {
             "com.openai.codex.nightly": {

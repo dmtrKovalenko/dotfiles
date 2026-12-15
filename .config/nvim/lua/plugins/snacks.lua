@@ -13,6 +13,7 @@ return {
       },
       image = {
         enabled = true,
+        formats = require("video_preview")(require("snacks").config.image.formats),
       },
       terminal = {},
       picker = {
@@ -76,7 +77,9 @@ return {
     -- Keep the same keymaps but update the functions
     vim.keymap.set("n", "<D-k>", find_recent_files_or_files, { desc = "Search recent Files" })
     vim.keymap.set("n", "<D-S-f>", live_grep, { desc = "Live Grep" })
-    vim.keymap.set("n", "<D-m>", require("snacks.picker").diagnostics, { desc = "Diagnostics" })
+    vim.keymap.set("n", "<D-m>", function()
+      require("lsp_on_demand").run(require("snacks.picker").diagnostics)
+    end, { desc = "Diagnostics" })
     vim.keymap.set("n", "<leader>b", require("snacks.picker").buffers, { desc = "Buffers" })
     vim.keymap.set("n", "<leader>gb", require("snacks.picker").git_branches, { desc = "Git branches" })
     vim.keymap.set("n", "<leader>sw", require("snacks.picker").grep_word, { desc = "Search word" })

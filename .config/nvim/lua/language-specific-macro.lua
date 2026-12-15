@@ -139,33 +139,7 @@ local macros = {
       keys = "S>iResult<Esc>",
     },
   },
-  asm = {
-    {
-      binding = "gd",
-      mode = "n",
-      keys = function()
-        local word = vim.fn.expand "<cword>"
-        local search_pattern = word .. ":"
 
-        -- Store current position
-        local initial_pos = vim.fn.getcurpos()
-
-        -- Try to search for pattern with colon
-        vim.fn.setreg("/", search_pattern)
-        -- Use normal command for search to create jumplist entry
-        vim.cmd "normal! n"
-
-        -- If pattern with colon not found, try without colon
-        if vim.fn.searchpos(search_pattern, "n")[1] == 0 then
-          vim.fn.setreg("/", word)
-          vim.cmd "normal! n"
-        end
-
-        -- Center the screen on the found match
-        vim.cmd "normal! zz"
-      end,
-    },
-  },
 }
 
 return {

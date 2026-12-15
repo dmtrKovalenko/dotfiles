@@ -31,6 +31,7 @@ vertical = 8
 [settings.ui.menu_bar]
 enabled = true
 show_empty = false
+current_display_only = true
 mode = "all"
 active_label = "name"
 display_style = "label"
@@ -39,10 +40,18 @@ display_style = "label"
 enabled = false                # no tab bar beside stacked windows
 
 [virtual_workspaces]
+mode = "global"
 default_workspace_count = 5    # 1 2 3 4 + S (scratchpad)
 default_workspace = 0
 workspace_names = ["1", "2", "3", "4", "S"]
 prevent_wrapping = false
+workspace_rules = [
+  { workspace = "1", display = ["Pro Display XDR", "6DC30A0D-24E9-4C2A-A04A-4AD88327EF55"] },
+  { workspace = "2", display = ["Pro Display XDR", "6DC30A0D-24E9-4C2A-A04A-4AD88327EF55"] },
+  { workspace = "3", display = ["Pro Display XDR", "6DC30A0D-24E9-4C2A-A04A-4AD88327EF55"] },
+  { workspace = "4", display = "builtin" },
+  { workspace = "S", display = ["Pro Display XDR", "6DC30A0D-24E9-4C2A-A04A-4AD88327EF55"] },
+]
 
 # workspace is 0-based: "1"=0 ... "S"=4
 app_rules = [
@@ -66,6 +75,8 @@ app_rules = [
   { app_id = "com.apple.Music",           workspace = 2, focus = true },
   { app_id = "com.apple.Safari",          workspace = 2, focus = true },
   # floating
+  { app_id = "com.logitech.logitune",        floating = true },
+  { app_id = "com.cloudflare.1dot1dot1dot1.macos", floating = true, focus = true, position = { x = 0.5, y = 0.5 }, size = { w = 400.0, h = 520.0 } },
   { app_id = "com.apple.QuickTimePlayerX",  floating = true },
   { app_name = "UAD Meter",                 floating = true },
   { app_id = "com.apple.finder",            floating = true },
@@ -108,16 +119,15 @@ mcas = "Meta + Ctrl + Alt + Shift"
 "mca + K" = { consume_or_expel_window = "up" }
 "mca + L" = { consume_or_expel_window = "right" }
 
-# Numbered shortcuts use the external display; 3 brings Slack to workspace 3.
-# Falls back to the MacBook when undocked; shift variants support the other keyboard.
-"ma + 1" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "1"] }
-"ma + 2" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "2"] }
+# Global shortcuts follow the workspace to its display. 3 also brings Slack.
+"ma + 1" = { switch_to_workspace = 0 }
+"ma + 2" = { switch_to_workspace = 1 }
 "ma + 3" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "3"] }
-"ma + 4" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "4"] }
-"mas + 1" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "1"] }
-"mas + 2" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "2"] }
+"ma + 4" = { switch_to_workspace = 3 }
+"mas + 1" = { switch_to_workspace = 0 }
+"mas + 2" = { switch_to_workspace = 1 }
 "mas + 3" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "3"] }
-"mas + 4" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/workspace.py", "4"] }
+"mas + 4" = { switch_to_workspace = 3 }
 "ma + Tab" = "switch_to_last_workspace"
 # Use the standard macOS shortcuts for Rift virtual workspaces.
 "Ctrl + Left" = "prev_workspace"
@@ -162,18 +172,13 @@ mcas = "Meta + Ctrl + Alt + Shift"
 "ma + Q" = { join_window = "left" }
 "mas + Q" = { join_window = "right" }
 "ma + U" = "unjoin_windows"
-"mas + D" = { exec = ["/bin/sh", "-c", "~/.config/rift/dev-layout.sh"] }   # [ChatGPT+kitty stack] | Brave, 50/50
+"mas + D" = { exec = ["/bin/sh", "-c", "~/.config/rift/dev-layout.sh"] }   # [ChatGPT+kitty stack] | Chrome, 50/50
 
 # new windows
 "mas + Enter" = { exec = ["open", "-na", "kitty.app"] }
 "mas + B" = { exec = ["open", "-na", "Brave Browser.app"] }
 
-# Select the app display/workspace explicitly before focusing its window.
-# Launch the app only when Rift has no matching window.
-"F8" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/focus-app.py", "net.kovidgoyal.kitty"] }
-"F9" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/focus-app.py", "com.brave.Browser"] }
-"F10" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/focus-app.py", "com.tinyspeck.slackmacgap"] }
-"F11" = { exec = ["/opt/homebrew/bin/python3", "@@DOTFILES_HOME@@/.config/rift/focus-app.py", "com.openai.codex.nightly"] }
+# Vicinae handles F8–F11 for kitty, Chrome, Slack and ChatGPT Nightly.
 
 # scratchpad (workspace S) and window switcher
 "mas + S" = { exec = ["/bin/sh", "-c", "~/.config/rift/scratchpad.sh stash"] }

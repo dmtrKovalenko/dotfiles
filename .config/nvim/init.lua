@@ -116,6 +116,17 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   pattern = "*",
 })
 
+-- A failed Snacks preview can leave error text in the buffer. Keep it out of :wall.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "image",
+  callback = function(ev)
+    local buf = vim.bo[ev.buf]
+    if buf.buftype == "" then
+      buf.buftype = "nowrite"
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd({ "InsertLeave", "FocusLost", "BufLeave" }, {
   command = "silent! wa",
 })

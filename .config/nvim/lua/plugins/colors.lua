@@ -100,7 +100,9 @@ return {
       saturation = 0.95,
       cache = true,
     },
-    init = function()
+    config = function(_, opts)
+      require("cyberdream").setup(opts)
+      require("herdr_cyberdream").setup()
       vim.cmd "colorscheme cyberdream"
       vim.api.nvim_set_hl(0, "TroubleNormal", { bg = "none", ctermbg = "none" })
       vim.api.nvim_set_hl(0, "TroubleNormalNC", { bg = "none", ctermbg = "none" })

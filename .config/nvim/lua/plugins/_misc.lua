@@ -32,7 +32,7 @@ return {
   -- { "akinsho/git-conflict.nvim", version = "*", config = true },
   {
     "dmtrkovalenko/fff.nvim",
-    dir = vim.fn.isdirectory(vim.fn.expand "~/dev/fff.nvim") == 1 and "~/dev/fff.nvim" or nil,
+    dir = vim.fn.isdirectory(vim.fn.expand "~/dev/fff-go-to-definition") == 1 and "~/dev/fff-go-to-definition" or nil,
     -- version = "0.9.4",
     -- branch = "feat/prebuild",
     build = function()
@@ -70,6 +70,10 @@ return {
       grep = {
         trim_whitespace = true,
         classify_definitions = true,
+        modes = { "plain", "regex", "fuzzy", "definition_only" },
+      },
+      hl = {
+        grep_definition_active = "DiagnosticOk",
       },
       debug = {
         -- enabled = true,
@@ -88,6 +92,13 @@ return {
       },
     },
     keys = {
+      {
+        "<D-g>",
+        function()
+          require("fff").go_to_definition()
+        end,
+        desc = "Go to definition (FFF)",
+      },
       {
         "ff",
         function()
@@ -408,7 +419,7 @@ return {
     event = "BufRead Cargo.toml",
     opts = {
       lsp = {
-        enabled = true,
+        enabled = false,
         actions = true,
         completion = true,
         hover = true,

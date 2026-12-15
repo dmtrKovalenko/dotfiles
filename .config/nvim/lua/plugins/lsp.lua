@@ -81,44 +81,7 @@ return {
         init = function()
           vim.g.rustaceanvim = {
             server = {
-              on_attach = function(client, bufnr)
-                local lsp_map = function(keys, func, desc)
-                  if desc then
-                    desc = "LSP: " .. desc
-                  end
-                  vim.keymap.set("n", keys, func, { remap = true, buffer = bufnr, desc = desc, silent = true })
-                end
-
-                lsp_map("<D-.>", function()
-                  require("tiny-code-action").code_action {}
-                end, "Code Action")
-                lsp_map("<D-i>", function()
-                  vim.cmd.RustLsp { "hover", "actions" }
-                end, "Hover Documentation")
-                lsp_map("<D-r>", vim.lsp.buf.rename, "Rename")
-                lsp_map("gD", vim.lsp.buf.definition, "Goto Declaration")
-                lsp_map("gi", vim.lsp.buf.implementation, "Goto Implementation")
-                lsp_map("<D-g>", "<C-]>", "[G]oto [D]efinition")
-                lsp_map("<D-u>", vim.lsp.buf.signature_help, "Signature Documentation")
-
-                if Snacks and Snacks.picker then
-                  lsp_map("gr", Snacks.picker.lsp_references, "[G]oto [R]eferences")
-                  lsp_map("gi", Snacks.picker.lsp_implementations, "[G]oto [I]mplementations")
-                  lsp_map("<A-t>", Snacks.picker.lsp_type_definitions, "[G]oto [T]ype Definitions")
-                  lsp_map("<D-l>", Snacks.picker.lsp_workspace_symbols, "Search workspace symbols")
-                  lsp_map("<leader>ss", Snacks.picker.lsp_symbols, "[S]earch [S]ymbols")
-                end
-
-                lsp_map("<leader>lr", function()
-                  vim.cmd "LspRestart"
-                end, "Lsp [R]eload")
-                lsp_map("<leader>li", function()
-                  vim.cmd "LspInfo"
-                end, "Lsp [I]nfo")
-                lsp_map("<leader>lh", function()
-                  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(), { bufnr })
-                end, "Lsp toggle inlay [h]ints")
-              end,
+              auto_attach = false,
               logfile = "/tmp/rustaceanvim.log",
               default_settings = {
                 ["rust-analyzer"] = {
@@ -168,51 +131,6 @@ return {
       },
     },
     config = function()
-      local on_lsp_attach = function(client, bufnr)
-        local lsp_map = function(keys, func, desc)
-          if desc then
-            desc = "LSP: " .. desc
-          end
-
-          vim.keymap.set("n", keys, func, { remap = true, buffer = bufnr, desc = desc, silent = true })
-        end
-
-        lsp_map("<D-.>", function()
-          require("tiny-code-action").code_action {}
-        end, "Code Action")
-        lsp_map("<D-i>", function()
-          if client.name == "rust-analyzer" then
-            vim.cmd.RustLsp { "hover", "actions" }
-          else
-            vim.lsp.buf.hover()
-          end
-        end, "Hover Documentation")
-        lsp_map("<D-r>", vim.lsp.buf.rename, "Rename")
-        lsp_map("gD", vim.lsp.buf.definition, "Goto Declaration")
-        lsp_map("gi", vim.lsp.buf.implementation, "Goto Implementation")
-        lsp_map("<D-g>", "<C-]>", "[G]oto [D]efinition")
-        lsp_map("<D-u>", vim.lsp.buf.signature_help, "Signature Documentation")
-
-        -- Various picker for lsp related stuff
-        if Snacks and Snacks.picker then
-          lsp_map("gr", Snacks.picker.lsp_references, "[G]oto [R]eferences")
-          lsp_map("gi", Snacks.picker.lsp_implementations, "[G]oto [I]mplementations")
-          lsp_map("<A-t>", Snacks.picker.lsp_type_definitions, "[G]oto [T]ype Definitions")
-          lsp_map("<D-l>", Snacks.picker.lsp_workspace_symbols, "Search workspace symbols")
-          lsp_map("<leader>ss", Snacks.picker.lsp_symbols, "[S]earch [S]ymbols")
-        end
-
-        lsp_map("<leader>lr", function()
-          vim.cmd "LspRestart"
-        end, "Lsp [R]eload")
-        lsp_map("<leader>li", function()
-          vim.cmd "LspInfo"
-        end, "Lsp [R]eload")
-        lsp_map("<leader>lh", function()
-          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), { bufnr })
-        end, "Lsp toggle inlay [h]ints")
-      end
-
       -- vim.diagnostic.config { virtual_lines = true }
       vim.diagnostic.config { virtual_text = true }
 
@@ -276,7 +194,6 @@ return {
       -- Set up global defaults first
       vim.lsp.config("*", {
         capabilities = capabilities,
-        on_attach = on_lsp_attach,
         handlers = handlers,
         root_markers = { ".git" },
       })
@@ -288,9 +205,6 @@ return {
           "--offset-encoding=utf-16",
         },
         on_attach = function(client, bufnr)
-          -- clangd's lspconfig default ships its own on_attach (source/header
-          -- commands) which would otherwise shadow our global keymap setup.
-          on_lsp_attach(client, bufnr)
           vim.api.nvim_buf_create_user_command(bufnr, "LspClangdSwitchSourceHeader", function()
             local params = vim.lsp.util.make_text_document_params(bufnr)
             client:request("textDocument/switchSourceHeader", params, function(err, result)
@@ -322,10 +236,6 @@ return {
         init_options = { diagnosticSeverity = "WARN" },
       })
 
-      vim.lsp.config("ts_ls", {
-        on_attach = on_lsp_attach,
-      })
-
       vim.lsp.config("tailwindcss", {
         settings = {
           tailwindCSS = {
@@ -352,19 +262,21 @@ return {
         },
       })
 
-      vim.lsp.enable "clangd"
-      vim.lsp.enable "dhall_lsp_server"
-      vim.lsp.enable "marksman"
-      vim.lsp.enable "taplo"
-      vim.lsp.enable "astro"
-      vim.lsp.enable "eslint"
-      vim.lsp.enable "html"
-      vim.lsp.enable "pylsp"
-      vim.lsp.enable "zls"
-      vim.lsp.enable "ocamllsp"
-      vim.lsp.enable "ts_ls"
-      vim.lsp.enable "lua_ls"
-      vim.lsp.enable "tailwindcss"
+      require("lsp_on_demand").setup {
+        "clangd",
+        "dhall_lsp_server",
+        "marksman",
+        "taplo",
+        "astro",
+        "eslint",
+        "html",
+        "pylsp",
+        "zls",
+        "ocamllsp",
+        "ts_ls",
+        "lua_ls",
+        "tailwindcss",
+      }
 
       require("mason").setup()
     end,
