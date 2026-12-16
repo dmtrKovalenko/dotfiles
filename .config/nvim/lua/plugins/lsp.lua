@@ -174,11 +174,16 @@ return {
         { "│", "FloatBorder" },
       }
 
+      -- vim.lsp.with was removed in Neovim 0.13. The border is also applied by the
+      -- open_floating_preview override below, so the plain handler is enough there.
+      local lsp_with = vim.lsp.with or function(handler)
+        return handler
+      end
       local handlers = {
-        ["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
+        ["textDocument/hover"] = lsp_with(vim.lsp.handlers.hover, {
           border = border,
         }),
-        ["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, {
+        ["textDocument/signatureHelp"] = lsp_with(vim.lsp.handlers.signature_help, {
           border = border,
         }),
       }

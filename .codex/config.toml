@@ -1,5 +1,5 @@
-model = "gpt-6.3-astra"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
 log_dir = "/Users/neogoose/.codex/log"
 approvals_reviewer = "auto_review"
 approval_policy = "on-request"
@@ -155,8 +155,8 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1209.41427"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/neogoose/.codex/plugins/cache/openai-bundled/browser/26.1209.41427/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1212.21740"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/neogoose/.codex/plugins/cache/openai-bundled/browser/26.1212.21740/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/neogoose/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
@@ -177,6 +177,9 @@ NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "87e84e5b4db45250b323ac54ab2f33585d86
 conversationDetailMode = "STEPS_COMMANDS"
 avatar-overlay-pet-visible = false
 migratedFollowUpQueueToSteer = true
+notifications-turn-mode = "off"
+notifications-permissions-enabled = false
+notifications-questions-enabled = false
 
 [desktop.open-in-target-preferences]
 global = "kitty"

@@ -3,7 +3,14 @@
 #   [ ChatGPT + kitty stack ] | Chrome     (50 / 50)
 STACK_A="com.openai.codex"         # ChatGPT (left, stacked)
 STACK_B="net.kovidgoyal.kitty"     # kitty   (left, stacked)
-RIGHT="com.google.Chrome"         # browser (right)
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+# Machine-local browser: set with `yadm config local.browser-bundle com.brave.Browser`
+# (and local.browser-name). Unset means Chrome, so other machines are unaffected.
+browser_bundle=$(yadm config local.browser-bundle 2>/dev/null || true)
+browser_name=$(yadm config local.browser-name 2>/dev/null || true)
+[ -n "$browser_bundle" ] || browser_bundle=com.google.Chrome
+[ -n "$browser_name" ] || browser_name=Chrome
+RIGHT="$browser_bundle"             # browser (right)
 
 wid() { rift-cli query windows | jq -c --arg b "$1" "[.[] | select(.bundle_id == \$b and (.is_floating | not))][0].id // empty"; }
 xof() { rift-cli query windows | jq -r --argjson id "$1" ".[] | select(.id == \$id) | .frame.origin.x"; }
@@ -13,7 +20,7 @@ focus() { x window focus --window-id "$1"; }
 lt() { [ "$(echo "$1 < $2" | bc)" = 1 ]; }
 
 A=$(wid "$STACK_A"); B=$(wid "$STACK_B"); R=$(wid "$RIGHT")
-[ -z "$A" ] || [ -z "$B" ] || [ -z "$R" ] && { echo "need ChatGPT, kitty and Chrome on this workspace" >&2; exit 1; }
+[ -z "$A" ] || [ -z "$B" ] || [ -z "$R" ] && { echo "need ChatGPT, kitty and $browser_name on this workspace" >&2; exit 1; }
 
 x workspace set-layout traditional
 # 1. flatten everything to one row
