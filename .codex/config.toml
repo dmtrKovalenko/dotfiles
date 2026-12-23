@@ -1,4 +1,4 @@
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 log_dir = "/Users/neogoose/.codex/log"
 approvals_reviewer = "auto_review"
@@ -6,7 +6,7 @@ approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 
 notify = ["/Users/neogoose/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-service_tier = "ultrafast"
+service_tier = "priority"
 
 [projects."/Users/neogoose"]
 trust_level = "trusted"
