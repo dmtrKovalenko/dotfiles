@@ -77,9 +77,13 @@ trust_level = "trusted"
 [projects."/Users/neogoose/dev/ffork"]
 trust_level = "trusted"
 
+[projects."/Users/neogoose/dev/ytpod"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 sidebar_width_percent = 41
+recap_2026_seen = true
 
 [tui.model_availability_nux]
 "gpt-5.5" = 3

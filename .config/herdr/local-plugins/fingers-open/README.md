@@ -14,7 +14,7 @@ Press **Ctrl+Space, then f**, then type a hint:
   split layout.
 - A directory opens in that editor's Oil file browser. `~`, `$HOME`, and `${HOME}`
   home paths are supported.
-- An HTTP(S) URL opens in Google Chrome on the Mac, including selections on configured SSH hosts.
+- An HTTP(S) URL opens on the Mac in the browser named by `browser` in `browser.json` (`chrome` by default, or `brave`, or any bundle id), including selections on configured SSH hosts.
   If the browser connection fails, the URL is copied and a notification explains why.
 - Other text is copied through the same OSC 52 clipboard mechanism as Fingers.
 - **Ctrl + hint** always copies. **Shift + hint** keeps the existing paste action.

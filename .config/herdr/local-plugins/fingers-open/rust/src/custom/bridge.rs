@@ -68,6 +68,17 @@ pub fn valid_host(host: &str) -> bool {
         && !host.chars().any(char::is_whitespace)
         && !host.chars().any(char::is_control)
 }
+/// Maps the `browser` setting to a macOS bundle id. Anything else uses the system default.
+fn browser_bundle(browser: &str) -> Option<&str> {
+    match browser {
+        "chrome" => Some("com.google.Chrome"),
+        "brave" => Some("com.brave.Browser"),
+        id if id.contains('.') && !id.starts_with('.') && !id.chars().any(char::is_whitespace) => {
+            Some(id)
+        }
+        _ => None,
+    }
+}
 fn launch_browser(url: &str, browser: &str) -> Result<()> {
     if !web_url(url) {
         return Err("Only complete HTTP and HTTPS URLs can open a browser".into());
@@ -77,8 +88,8 @@ fn launch_browser(url: &str, browser: &str) -> Result<()> {
     } else {
         Command::new("xdg-open")
     };
-    if cfg!(target_os = "macos") && browser == "chrome" {
-        command.args(["-b", "com.google.Chrome"]);
+    if let Some(bundle) = browser_bundle(browser).filter(|_| cfg!(target_os = "macos")) {
+        command.args(["-b", bundle]);
     }
     let result = output(command.arg(url), Duration::from_secs(10))?;
     if !result.status.success() {
@@ -439,6 +450,17 @@ pub fn run(args: &[String]) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn browser_setting_maps_to_a_bundle_id() {
+        assert_eq!(browser_bundle("chrome"), Some("com.google.Chrome"));
+        assert_eq!(browser_bundle("brave"), Some("com.brave.Browser"));
+        assert_eq!(
+            browser_bundle("org.mozilla.firefox"),
+            Some("org.mozilla.firefox")
+        );
+        assert_eq!(browser_bundle("default"), None);
+        assert_eq!(browser_bundle("bad id.x"), None);
+    }
     #[test]
     fn only_complete_http_urls_are_accepted() {
         for url in [
